@@ -9,9 +9,9 @@ import android.content.Context
  * rather than both reading "Moodify".
  */
 object ConnectName {
-    fun of(context: Context): String = "${phoneName(context)} (Square)"
+    fun of(context: Context): String = "${phoneName(context)} (Moodify)"
 
-    fun forSoloist(context: Context): String = "${phoneName(context)} · Soloist (Square)"
+    fun forSoloist(context: Context): String = "${phoneName(context)} · Soloist (Moodify)"
 
     private fun phoneName(context: Context): String {
         return runCatching {
