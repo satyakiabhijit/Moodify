@@ -14,7 +14,7 @@ on:
         default: ''
         type: string
       notes_sent:
-        description: Optional destinations that already have the notes (e.g. @SquareAppOfficial); they get the APKs alone
+        description: Optional destinations that already have the notes (e.g. @MoodifyAppOfficial); they get the APKs alone
         default: ''
         type: string
       edit_messages:
@@ -50,7 +50,7 @@ jobs:
       - name: Publish notes and APKs
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL || '@SquareAppOfficial' }}
+          TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL || '@MoodifyAppOfficial' }}
           TELEGRAM_GROUP: ${{ vars.TELEGRAM_GROUP || '-1003964165935' }}
           TELEGRAM_THREAD_ID: ${{ vars.TELEGRAM_THREAD_ID }}
           # Where a pre-release is announced instead: only this topic.

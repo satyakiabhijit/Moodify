@@ -1,16 +1,16 @@
-# Square — request for packaging
+# Moodify — request for packaging
 
 - Application ID: `dev.satyakiabhijit.moodify`
-- Source: https://github.com/Lelonio/Square
-- Releases: https://github.com/Lelonio/Square/releases
-- Issue tracker: https://github.com/Lelonio/Square/issues
+- Source: https://github.com/satyakiabhijit/Moodify
+- Releases: https://github.com/satyakiabhijit/Moodify/releases
+- Issue tracker: https://github.com/satyakiabhijit/Moodify/issues
 - License: GPL-3.0-or-later, with the lyrics view under AGPL-3.0 as documented
   in the upstream README. Please review the combined-work licensing.
-- Donation: https://ko-fi.com/lelonio
+- Donation: https://ko-fi.com/satyakiabhijit
 - Current release: 2.4.5 (versionCode 46)
 
-I am the upstream author and would like Square included in F-Droid.
-Square is an Android music client for Spotify Premium and YouTube Music with
+I am the upstream author and would like Moodify included in F-Droid.
+Moodify is an Android music client for Spotify Premium and YouTube Music with
 Liquid Glass UI, synced lyrics, Spotify Connect, local files, audio effects
 and a sleep timer. It does not require the official Spotify application for
 native playback. Android 8.0 or later is required.

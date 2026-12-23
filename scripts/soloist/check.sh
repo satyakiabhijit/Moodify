@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Looks at Spotify's current Soloist build for Android (arm64) and writes a
-# report of what changed for Square: its changelog, any of markers.txt it no
+# report of what changed for Moodify: its changelog, any of markers.txt it no
 # longer has, and the audio and automix settings added or taken away since
 # settings.txt. Usage: check.sh <work dir>; the report is <work dir>/report.md.
 set -euo pipefail
@@ -17,15 +17,15 @@ grep -oE '^(audio|automix)\.[a-z0-9_.]+$' "$work/strings.txt" | sort -u > "$work
 {
   echo "Last-Modified: $(curl -fsSI "$url" | tr -d '\r' | awk -F': ' 'tolower($1)=="last-modified"{print $2}')"
   echo
-  echo "## Missing what Square reads"
+  echo "## Missing what Moodify reads"
   missing=0
   while IFS= read -r m; do
     [[ -z "$m" || "$m" == \#* ]] && continue
     if ! grep -qF -- "$m" "$work/strings.txt"; then echo "- \`$m\`"; missing=1; fi
   done < "$here/markers.txt"
-  [[ $missing == 0 ]] && echo "Nothing: everything Square reads is still there."
+  [[ $missing == 0 ]] && echo "Nothing: everything Moodify reads is still there."
   echo
-  echo "## Features Square waits for"
+  echo "## Features Moodify waits for"
   echo
   echo "Text matching scripts/soloist/watch.txt, which may mean a feature has reached Soloist:"
   found=0

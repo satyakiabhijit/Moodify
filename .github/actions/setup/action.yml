@@ -1,6 +1,6 @@
-name: Square toolchain
+name: Moodify toolchain
 description: >
-  Everything a build of Square needs besides the repository: the JDK, the
+  Everything a build of Moodify needs besides the repository: the JDK, the
   Android SDK pieces the Gradle files name, and the Rust toolchain that
   cross-compiles the librespot core. Kept in one place so the build and the
   release cannot drift apart.

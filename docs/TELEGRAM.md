@@ -2,7 +2,7 @@
 
 The `Telegram release` workflow announces a release after its GitHub draft is
 published. It posts the full release notes, followed by the ARM64, ARMv7 and
-universal APKs, to both `@SquareAppOfficial` and the community's News & Releases
+universal APKs, to both `@MoodifyAppOfficial` and the community's News & Releases
 topic. It checks that all three attachments are uploaded before posting.
 GitHub headings and bold text become Telegram bold, links are clickable,
 and inline code and fenced code blocks retain their formatting.
@@ -10,9 +10,9 @@ and inline code and fenced code blocks retain their formatting.
 ## One-time setup
 
 1. Create a dedicated bot with Telegram's verified `@BotFather` (`/newbot`).
-2. Add it to `Square | Official` as an administrator with **Post messages**.
+2. Add it to `Moodify | Official` as an administrator with **Post messages**.
    It does not need permission to add administrators or delete messages.
-3. Add it to `Square | Community` as an administrator, allowing messages and
+3. Add it to `Moodify | Community` as an administrator, allowing messages and
    documents and **Manage topics**, so it can post in the closed announcement
    topic. It does not need permission to add administrators or delete messages.
 4. In the repository's Settings → Secrets and variables → Actions, create the
@@ -22,8 +22,8 @@ and inline code and fenced code blocks retain their formatting.
 
    | Variable | Default | Purpose |
    | --- | --- | --- |
-   | `TELEGRAM_CHANNEL` | `@SquareAppOfficial` | Public announcement channel |
-   | `TELEGRAM_GROUP` | `-1003964165935` | Square community supergroup |
+   | `TELEGRAM_CHANNEL` | `@MoodifyAppOfficial` | Public announcement channel |
+   | `TELEGRAM_GROUP` | `-1003964165935` | Moodify community supergroup |
    | `TELEGRAM_THREAD_ID` | Empty | Optional forum topic ID |
 
    News & Releases is currently the renamed **General** topic, so leave

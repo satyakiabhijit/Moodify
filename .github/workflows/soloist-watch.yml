@@ -1,9 +1,9 @@
 name: Soloist watch
 
-# Spotify replaces the Soloist build Square downloads without notice, and the
+# Spotify replaces the Soloist build Moodify downloads without notice, and the
 # app takes the new one within a day (SoloistDownload). Soloist 2.0.0 turned
-# automix off and dropped log lines Square read. This looks every six hours
-# and opens an issue for each new build, with what in it concerns Square.
+# automix off and dropped log lines Moodify read. This looks every six hours
+# and opens an issue for each new build, with what in it concerns Moodify.
 # Spotify republishes the same Soloist about twice a day; a build whose report
 # reads as the last issue's, but for its date, opens nothing.
 on:
@@ -37,7 +37,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
 
-      - name: What changed for Square
+      - name: What changed for Moodify
         if: steps.build.outputs.known == '0'
         run: bash scripts/soloist/check.sh "$RUNNER_TEMP/soloist"
 
@@ -66,7 +66,7 @@ jobs:
           gh label create soloist-build --color 1DB954 --description "A new Soloist build from Spotify" 2>/dev/null || true
           body="$RUNNER_TEMP/body.md"
           {
-            echo "Spotify published a new Soloist build. Square installs it within a day of its last check."
+            echo "Spotify published a new Soloist build. Moodify installs it within a day of its last check."
             echo
             echo "Test a Mix, a skip, a song's end and Connect on a phone before users meet it."
             echo

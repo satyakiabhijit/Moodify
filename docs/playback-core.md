@@ -138,7 +138,7 @@ upload, in a playlist:
 - `EPISODE_V4` has its title, its length, its cover, its show ("Local Files")
   and its audio files, several of them. The artist of the file's tags is not
   in it; the identity trait names the listener who uploaded it.
-- Square shows and plays them as songs (see `ImportedFiles`), and reads a
+- Moodify shows and plays them as songs (see `ImportedFiles`), and reads a
   playlist with them whole; an episode of a podcast still sends it to the
   slower reading by pages.
 
@@ -167,6 +167,6 @@ With no `Accept`, the answers are JSON.
 
 That list is the only place found that says what a file was: each row has a
 `local_file_uri`, `spotify:local:artist:album:title:seconds`.
-A file uploaded from Square has none there: Spotify's app must write it some
+A file uploaded from Moodify has none there: Spotify's app must write it some
 other way, not found yet (its `swap-temp-library-user-customization-item`
-signal, perhaps). Square remembers what it uploaded, on that phone alone.
+signal, perhaps). Moodify remembers what it uploaded, on that phone alone.
