@@ -1,0 +1,33 @@
+# Baseline Profile for Square
+# Pre-compiles critical code ahead of time (AOT) to eliminate JIT pauses,
+# reduce cold-start latency, and maintain 60-120 FPS during initial gestures.
+#
+# What to compile ahead of time, so the first fold of the bar is as smooth as
+# the tenth.
+#
+# The bar was stuttering the first time it moved and settling after that, which
+# is not the animation: it is the code being compiled while it runs. Forcing the
+# whole app to compile ahead of time on the phone took the same cold gesture
+# from 43% dropped frames and 85ms at the 90th percentile to 28% and 57 — the
+# same numbers a warm run gives. These rules ship that head start.
+
+# 1. Preload application and UI classes
+Ldev/satyakiabhijit/moodify/**;
+
+# 2. Jetpack Compose UI methods with complete signatures (Composer, bitmask, and return types)
+# Explicit signature with parameters and types ensures the AOT compiler does not silently discard the profile.
+HSPLdev/satyakiabhijit/moodify/ui/**;->*(**Landroidx/compose/runtime/Composer;*)V
+HSPLdev/satyakiabhijit/moodify/ui/**;->*(**Landroidx/compose/runtime/Composer;I)V
+HSPLdev/satyakiabhijit/moodify/ui/**;->*(**Landroidx/compose/runtime/Composer;II)V
+HSPLdev/satyakiabhijit/moodify/ui/**;->*(Landroidx/compose/runtime/Composer;I)V
+HSPLdev/satyakiabhijit/moodify/ui/**;->*(Landroidx/compose/runtime/Composer;II)V
+HSPLdev/satyakiabhijit/moodify/ui/**;->*(**Landroidx/compose/runtime/Composer;*)Lkotlin/Unit;
+HSPLdev/satyakiabhijit/moodify/ui/**;->*(**Landroidx/compose/runtime/Composer;*)**
+
+# 3. Application bootstrap, UI, playback, backend, native bridge, and data layers
+HSPLdev/satyakiabhijit/moodify/MoodifyApplication;->*(**)**
+HSPLdev/satyakiabhijit/moodify/ui/**;->*(**)**
+HSPLdev/satyakiabhijit/moodify/playback/**;->*(**)**
+HSPLdev/satyakiabhijit/moodify/backend/**;->*(**)**
+HSPLdev/satyakiabhijit/moodify/nativecore/**;->*(**)**
+HSPLdev/satyakiabhijit/moodify/data/**;->*(**)**

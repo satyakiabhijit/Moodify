@@ -1,0 +1,56 @@
+package dev.satyakiabhijit.moodify.playback.websdk
+
+import android.content.Context
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/** Only the engine's explicit account-level rejection activates this recovery. */
+object WebSdkRecovery {
+    private var sequence = 0
+    private var setupOpen = false
+    private val requests = MutableStateFlow(0)
+    val setupRequests = requests.asStateFlow()
+    private val changes = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val configured = changes.asSharedFlow()
+    fun requestSetup() { if (!setupOpen && requests.value == 0) requests.value = ++sequence }
+    fun consume(request: Int) {
+        if (requests.value == request) { setupOpen = true; requests.value = 0 }
+    }
+    fun closeSetup() { setupOpen = false }
+    private val stops = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val disconnected = stops.asSharedFlow()
+    fun stopPlayback() { stops.tryEmit(Unit) }
+    /**
+     * Whether a refused account falls back to the web player here: only where
+     * Soloist cannot run (32-bit phones). Where it can, Soloist plays any
+     * Premium account and is the more reliable of the two.
+     */
+    fun applies(context: Context) = !dev.satyakiabhijit.moodify.playback.soloist.SoloistRuntime.isSupported(context)
+
+    fun isConfigured(context: Context) = (context.applicationContext as dev.satyakiabhijit.moodify.MoodifyApplication).spotifySdkAccount.configured
+
+    private val use = MutableStateFlow(false)
+
+    /**
+     * Whether Spotify plays through the official SDK: Spotify is the source, the
+     * account is refused and the SDK is set up. What the SDK cannot do — crossfade, effects, karaoke,
+     * bitrate, downloads — is taken off screen while this holds.
+     */
+    val inUse: StateFlow<Boolean> = use.asStateFlow()
+
+    /** Read again after anything that can change either half of [inUse]. */
+    fun refresh(context: Context) {
+        val app = context.applicationContext as dev.satyakiabhijit.moodify.MoodifyApplication
+        use.value = applies(app) && app.preferences.backend.value == dev.satyakiabhijit.moodify.backend.BackendId.SPOTIFY &&
+            dev.satyakiabhijit.moodify.backend.spotify.SpotifyWebPlayback.needed(app) && isConfigured(app)
+    }
+
+    fun complete(context: Context) {
+        (context.applicationContext as dev.satyakiabhijit.moodify.MoodifyApplication).spotifySdkAccount.enable()
+        refresh(context)
+        changes.tryEmit(Unit)
+    }
+}

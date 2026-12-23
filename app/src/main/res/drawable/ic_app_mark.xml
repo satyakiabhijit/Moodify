@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  The Moodify M-wave mark, matching the app's launcher icon.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M32,120 L32,136 M58,112 L74,162 L100,72 L128,184 L156,72 L182,162 L198,112 M224,120 L224,136"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="16" />
+</vector>
