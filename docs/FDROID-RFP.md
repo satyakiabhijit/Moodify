@@ -4,7 +4,7 @@
 - Source: https://github.com/satyakiabhijit/Moodify
 - Releases: https://github.com/satyakiabhijit/Moodify/releases
 - Issue tracker: https://github.com/satyakiabhijit/Moodify/issues
-- License: GPL-3.0-or-later, with the lyrics view under AGPL-3.0 as documented
+- License: MIT, with the lyrics view under AGPL-3.0 as documented
   in the upstream README. Please review the combined-work licensing.
 - Donation: https://ko-fi.com/satyakiabhijit
 - Current release: 2.4.5 (versionCode 46)

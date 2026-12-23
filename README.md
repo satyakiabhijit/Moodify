@@ -242,7 +242,7 @@ in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Licence
 
-GPL-3.0-or-later. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
 
 The lyrics view,
 [`LyricsView.kt`](app/src/main/java/dev/satyakiabhijit/moodify/ui/player/LyricsView.kt),
