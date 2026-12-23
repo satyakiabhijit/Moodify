@@ -1,5 +1,5 @@
-# What Square reads from Soloist, one fixed piece of text per line, each
-# looked for in a new build's binary. A line missing means a part of Square
+# What Moodify reads from Soloist, one fixed piece of text per line, each
+# looked for in a new build's binary. A line missing means a part of Moodify
 # that stops working with that build. Keep in step with SoloistEngine.readLog
 # and the commands SoloistEngine sends.
 #
@@ -15,7 +15,7 @@ CURL error
 GainCalculator
 is_speech
 Cannot create auto transition
-# Prefs Square writes (SoloistRuntime.writeQuality)
+# Prefs Moodify writes (SoloistRuntime.writeQuality)
 audio.play_bitrate_enumeration
 audio.play_bitrate_non_metered_enumeration
 audio.normalize_v2

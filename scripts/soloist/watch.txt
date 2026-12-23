@@ -1,4 +1,4 @@
-# Spotify features Square waits for, one extended regular expression per line
+# Spotify features Moodify waits for, one extended regular expression per line
 # (grep -E, case ignored), each looked for in a new build's binary. A line
 # found that was not in the last build means the feature may have reached
 # Soloist. The build the lines were written against is noted above each.

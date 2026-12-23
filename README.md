@@ -134,10 +134,6 @@
 
 ## Download
 
-[![Get it on Orion Store](https://raw.githubusercontent.com/RookieEnough/Orion-Store/refs/heads/main/assets/orion-badge.png)](https://rookieenough.github.io/Orion-Data/redirect.html?id=square)
-
-Or
-
 Download the APK from the [latest release](https://github.com/satyakiabhijit/Moodify/releases/latest)
 and install it. Moodify needs Android 8.0 or later.
 
@@ -255,10 +251,10 @@ section 13 of both licences allows.
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=lelonio%2Fsquare&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=satyakiabhijit%2FMoodify&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=lelonio/square&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=lelonio/square&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=lelonio/square&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=satyakiabhijit/Moodify&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=satyakiabhijit/Moodify&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=satyakiabhijit/Moodify&type=date&legend=top-left" />
  </picture>
 </a>
