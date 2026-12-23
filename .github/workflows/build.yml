@@ -1,12 +1,8 @@
 name: Build
 
-# Every push to master and every pull request gets an APK, so a change can be
-# tried on a phone without building it by hand. No signing secrets here: with
-# no keystore the build signs with the debug key, and GitHub does not hand
-# secrets to pull requests from forks anyway.
+# Every pull request gets a dev APK so changes can be tested without building
+# locally. Pushes to main are built and published by release.yml.
 on:
-  push:
-    branches: [master]
   pull_request:
   workflow_dispatch:
 
@@ -33,7 +29,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: square-dev-${{ github.sha }}
+          name: moodify-dev-${{ github.sha }}
           path: |
             app/build/outputs/apk/dev/app-arm64-v8a-dev.apk
             app/build/outputs/apk/dev/app-armeabi-v7a-dev.apk
